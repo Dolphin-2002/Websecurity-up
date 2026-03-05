@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSec Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-shield-halved"></i>
+                <span>CyberSec</span>
+            </div>
+            <div class="logo-sub">Security Toolkit</div>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-category">RECONNAISSANCE</div>
+            <button class="menu-item active" data-tool="nmap">
+                <i class="fas fa-radar"></i>
+                <span>Nmap Scanner</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="whois">
+                <i class="fas fa-magnifying-glass"></i>
+                <span>WHOIS Lookup</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="dns">
+                <i class="fas fa-globe"></i>
+                <span>DNS Lookup</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="headers">
+                <i class="fas fa-code"></i>
+                <span>HTTP Headers</span>
+                <div class="status-dot online"></div>
+            </button>
+
+            <div class="menu-category">NETWORK</div>
+            <button class="menu-item" data-tool="ping">
+                <i class="fas fa-tower-broadcast"></i>
+                <span>Ping</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="traceroute">
+                <i class="fas fa-route"></i>
+                <span>Traceroute</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="portscan">
+                <i class="fas fa-door-open"></i>
+                <span>Port Scanner</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="subnet">
+                <i class="fas fa-network-wired"></i>
+                <span>Subnet Calc</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="ssl">
+                <i class="fas fa-lock"></i>
+                <span>SSL Checker</span>
+                <div class="status-dot online"></div>
+            </button>
+
+            <div class="menu-category">FORENSICS</div>
+            <button class="menu-item" data-tool="image-forensics">
+                <i class="fas fa-image"></i>
+                <span>Image Forensics</span>
+                <div class="status-dot online"></div>
+            </button>
+            <button class="menu-item" data-tool="hash">
+                <i class="fas fa-fingerprint"></i>
+                <span>File Hash</span>
+                <div class="status-dot online"></div>
+            </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <i class="fas fa-circle" style="color: #00ff88; font-size: 8px;"></i>
+                <span>System Online</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="breadcrumb">
+                <span id="current-category">Reconnaissance</span>
+                <i class="fas fa-chevron-right"></i>
+                <span id="current-tool-name">Nmap Scanner</span>
+            </div>
+            <div class="top-bar-right">
+                <div class="clock" id="clock"></div>
+            </div>
+        </header>
+
+        <!-- Tool Panels -->
+        <div class="tool-container">
+
+            <!-- NMAP -->
+            <div class="tool-panel active" id="tool-nmap">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-radar"></i></div>
+                    <div>
+                        <h2>Nmap Network Scanner</h2>
+                        <p>Discover hosts and services on a network</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Target (IP / Hostname / CIDR)</label>
+                        <input type="text" id="nmap-target" placeholder="e.g. 192.168.1.1 or scanme.nmap.org">
+                    </div>
+                    <div class="input-group">
+                        <label>Scan Type</label>
+                        <select id="nmap-scantype">
+                            <option value="quick">Quick Scan (-T4 -F)</option>
+                            <option value="intense">Intense Scan (-T4 -A -v)</option>
+                            <option value="ping">Ping Scan (-sn)</option>
+                            <option value="ports">All Ports (-p-)</option>
+                            <option value="os">OS Detection (-O)</option>
+                            <option value="vuln">Vulnerability Scan (--script vuln)</option>
+                        </select>
+                    </div>
+                    <button class="run-btn" onclick="runNmap()">
+                        <i class="fas fa-play"></i> Run Scan
+                    </button>
+                </div>
+            </div>
+
+            <!-- WHOIS -->
+            <div class="tool-panel" id="tool-whois">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-magnifying-glass"></i></div>
+                    <div>
+                        <h2>WHOIS Lookup</h2>
+                        <p>Query domain registration information</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Domain / IP Address</label>
+                        <input type="text" id="whois-target" placeholder="e.g. google.com or 8.8.8.8">
+                    </div>
+                    <button class="run-btn" onclick="runWhois()">
+                        <i class="fas fa-play"></i> Lookup
+                    </button>
+                </div>
+            </div>
+
+            <!-- DNS -->
+            <div class="tool-panel" id="tool-dns">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-globe"></i></div>
+                    <div>
+                        <h2>DNS Lookup</h2>
+                        <p>Query DNS records for a domain</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Domain Name</label>
+                        <input type="text" id="dns-target" placeholder="e.g. google.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Record Type</label>
+                        <select id="dns-type">
+                            <option value="A">A (IPv4)</option>
+                            <option value="AAAA">AAAA (IPv6)</option>
+                            <option value="MX">MX (Mail)</option>
+                            <option value="NS">NS (Nameserver)</option>
+                            <option value="TXT">TXT</option>
+                            <option value="CNAME">CNAME</option>
+                            <option value="SOA">SOA</option>
+                            <option value="ANY">ANY</option>
+                        </select>
+                    </div>
+                    <button class="run-btn" onclick="runDNS()">
+                        <i class="fas fa-play"></i> Query
+                    </button>
+                </div>
+            </div>
+
+            <!-- HTTP Headers -->
+            <div class="tool-panel" id="tool-headers">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-code"></i></div>
+                    <div>
+                        <h2>HTTP Headers & Security Check</h2>
+                        <p>Analyze HTTP response headers and security configuration</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>URL</label>
+                        <input type="text" id="headers-target" placeholder="e.g. https://google.com">
+                    </div>
+                    <button class="run-btn" onclick="runHeaders()">
+                        <i class="fas fa-play"></i> Analyze
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ping -->
+            <div class="tool-panel" id="tool-ping">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-tower-broadcast"></i></div>
+                    <div>
+                        <h2>Ping</h2>
+                        <p>Test connectivity to a host</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Target Host</label>
+                        <input type="text" id="ping-target" placeholder="e.g. 8.8.8.8 or google.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Count</label>
+                        <input type="number" id="ping-count" value="4" min="1" max="20">
+                    </div>
+                    <button class="run-btn" onclick="runPing()">
+                        <i class="fas fa-play"></i> Ping
+                    </button>
+                </div>
+            </div>
+
+            <!-- Traceroute -->
+            <div class="tool-panel" id="tool-traceroute">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-route"></i></div>
+                    <div>
+                        <h2>Traceroute</h2>
+                        <p>Trace the network path to a host</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Target Host</label>
+                        <input type="text" id="traceroute-target" placeholder="e.g. google.com">
+                    </div>
+                    <button class="run-btn" onclick="runTraceroute()">
+                        <i class="fas fa-play"></i> Trace
+                    </button>
+                </div>
+            </div>
+
+            <!-- Port Scanner -->
+            <div class="tool-panel" id="tool-portscan">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-door-open"></i></div>
+                    <div>
+                        <h2>Port Scanner</h2>
+                        <p>Built-in TCP port scanner</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Target Host</label>
+                        <input type="text" id="portscan-target" placeholder="e.g. 192.168.1.1">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Start Port</label>
+                            <input type="number" id="portscan-start" value="1" min="1" max="65535">
+                        </div>
+                        <div class="input-group">
+                            <label>End Port</label>
+                            <input type="number" id="portscan-end" value="1024" min="1" max="65535">
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runPortScan()">
+                        <i class="fas fa-play"></i> Scan Ports
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subnet Calculator -->
+            <div class="tool-panel" id="tool-subnet">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-network-wired"></i></div>
+                    <div>
+                        <h2>Subnet Calculator</h2>
+                        <p>Calculate subnet information from IP and CIDR</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>IP Address</label>
+                        <input type="text" id="subnet-ip" placeholder="e.g. 192.168.1.0">
+                    </div>
+                    <div class="input-group">
+                        <label>CIDR Prefix (e.g. 24)</label>
+                        <input type="number" id="subnet-cidr" value="24" min="0" max="32">
+                    </div>
+                    <button class="run-btn" onclick="runSubnet()">
+                        <i class="fas fa-play"></i> Calculate
+                    </button>
+                </div>
+            </div>
+
+            <!-- SSL Checker -->
+            <div class="tool-panel" id="tool-ssl">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <h2>SSL/TLS Certificate Checker</h2>
+                        <p>Inspect SSL certificates and detect issues</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Hostname</label>
+                        <input type="text" id="ssl-target" placeholder="e.g. google.com">
+                    </div>
+                    <button class="run-btn" onclick="runSSL()">
+                        <i class="fas fa-play"></i> Check SSL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Forensics -->
+            <div class="tool-panel" id="tool-image-forensics">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-image"></i></div>
+                    <div>
+                        <h2>Image Forensics</h2>
+                        <p>Extract EXIF metadata, GPS data, detect steganography</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Upload Image</label>
+                        <div class="file-upload" id="image-drop-zone">
+                            <input type="file" id="image-input" accept="image/*" onchange="updateFileName('image-input', 'image-file-name')">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop or click to upload</p>
+                            <span id="image-file-name" class="file-name"></span>
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runImageForensics()">
+                        <i class="fas fa-play"></i> Analyze Image
+                    </button>
+                </div>
+            </div>
+
+            <!-- File Hash -->
+            <div class="tool-panel" id="tool-hash">
+                <div class="tool-header">
+                    <div class="tool-icon"><i class="fas fa-fingerprint"></i></div>
+                    <div>
+                        <h2>File Hash Calculator</h2>
+                        <p>Calculate MD5, SHA-1, SHA-256, SHA-512 hashes</p>
+                    </div>
+                </div>
+                <div class="tool-body">
+                    <div class="input-group">
+                        <label>Upload File</label>
+                        <div class="file-upload" id="hash-drop-zone">
+                            <input type="file" id="hash-input" onchange="updateFileName('hash-input', 'hash-file-name')">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop or click to upload</p>
+                            <span id="hash-file-name" class="file-name"></span>
+                        </div>
+                    </div>
+                    <button class="run-btn" onclick="runHash()">
+                        <i class="fas fa-play"></i> Calculate Hash
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output Console -->
+            <div class="output-section">
+                <div class="output-header">
+                    <div class="terminal-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="output-title">Terminal Output</span>
+                    <div class="output-actions">
+                        <button onclick="copyOutput()" title="Copy"><i class="fas fa-copy"></i></button>
+                        <button onclick="clearOutput()" title="Clear"><i class="fas fa-trash"></i></button>
+                        <button onclick="downloadOutput()" title="Download"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+                <div class="output-body" id="output">
+                    <div class="welcome-msg">
+                        <pre>
+╔══════════════════════════════════════════════════════════╗
+║                                                          ║
+║   ██████╗██╗   ██╗██████╗ ███████╗██████╗                ║
+║  ██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗               ║
+║  ██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝               ║
+║  ██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗               ║
+║  ╚██████╗   ██║   ██████╔╝███████╗██║  ██║               ║
+║   ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝               ║
+║           SECURITY TOOLKIT v1.0                          ║
+║                                                          ║
+║  Select a tool from the sidebar to begin.                ║
+║  All tools run live on your local machine.               ║
+║                                                          ║
+╚══════════════════════════════════════════════════════════╝
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="loader">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Executing...</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
